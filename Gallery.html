@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOM VISIT</title>
+    <style>
+        /* --- BASE STYLES --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden; /* Prevents horizontal scrollbar */
+        }
+
+        /* --- MAIN WRAPPER (Z-INDEX TRICK FROM THE VIDEO) --- */
+        .main-wrapper {
+            position: relative;
+            z-index: 2; /* Keeps the gallery ABOVE the footer */
+            background-color: #111;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            /* The margin-bottom must equal the footer's height so it reveals smoothly */
+            margin-bottom: 60vh; 
+        }
+
+        /* --- PARALLAX GALLERY SECTIONS --- */
+        .parallax-item {
+            position: relative;
+            height: 100vh; /* Each image takes up the full screen height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            /* THIS IS THE MAGIC FOR THE DEPTH EFFECT */
+            background-attachment: fixed; 
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* ==============================================
+           STEP 3: REPLACE THESE URLS WITH YOUR OWN IMAGES 
+           ============================================== */
+        .img-1 { background-image: url(images/myphoto1.jpg.jpeg); }
+        .img-2 { background-image: url(images/myphoto2.jpg.jpeg); }
+        .img-3 { background-image: url(images/myphoto3.jpg.jpeg); }
+        .img-4 { background-image: url(images/myphoto4.jpg.jpeg); }
+
+        /* Dark overlay to make your text readable over bright images */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* --- TEXT CONTENT INSIDE IMAGES --- */
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); /* Premium frosted glass effect */
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px 60px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            
+            /* Initial state for JS fade-in animation */
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        /* Class added by JS when scrolled into view */
+        .content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content h2 {
+            margin: 0 0 10px 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .content p {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+
+        /* --- FIXED FOOTER REVEAL (FROM THE VIDEO) --- */
+        .fixed-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60vh;
+            z-index: 1; /* Minus Z-index logic: Sits BEHIND the main wrapper */
+            background: #050505;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .fixed-footer h3 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .fixed-footer p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html">← Dashboard</a>
+
+    <div class="fixed-footer">
+        <h3>Gallery Complete</h3>
+        <p>GPA hostel room visit ended here.</p>
+    </div>
+
+    <div class="main-wrapper">
+        
+        <section class="parallax-item img-1">
+            <div class="overlay"></div>
+            <div class="content">
+                <h2>HOSTEL ROOM</h2>
+                <p>Glipses of hostel room</p>
+            </div>
+        </section>
+
+        <section class="parallax-item img-2">
+            <div class="overlay"></div>
+            <div class="content">
+                <h2>Empower Her Stay</h2>
+                <p>Room wth every facility</p>
+            </div>
+        </section>
+
+        <section class="parallax-item img-3">
+            <div class="overlay"></div>
+            <div class="content">
+                <h2>HOME>>HOUSE</h2>
+                <p>"Safe Stays, Smart Ways – Enroll, View, Resolve."</p>
+            </div>
+        </section>
+
+        <section class="parallax-item img-4">
+            <div class="overlay"></div>
+            <div class="content">
+                <h2>ROOM</h2>
+                <p>"Her Space, Secured: Book, Browse, Be Heard."</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // Triggers the animation when 30% of the box is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible'); // Adds the fade-in class
+                    }
+                });
+            }, observerOptions);
+
+            // Select all content text boxes to animate
+            const contentBoxes = document.querySelectorAll('.content');
+            contentBoxes.forEach(box => {
+                observer.observe(box);
+            });
+        });
+    </script>
+</body>
+</html>

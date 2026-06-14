@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girls Hostel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    color:#333;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:60px 20px;
+    color:#fff;
+}
+
+header h1{
+    font-size:2.8rem;
+    animation:fadeDown 1s ease;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+    opacity:0.9;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* CARD DESIGN */
+.card{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    padding:25px;
+    margin:20px 0;
+    color:#fff;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    transition:0.3s;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+/* SECTION TITLE */
+.card h2{
+    margin-bottom:15px;
+    border-left:5px solid #fff;
+    padding-left:10px;
+}
+
+/* LIST STYLE */
+ul{
+    line-height:1.8;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    color:#fff;
+}
+
+/* ANIMATION */
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    header h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+        <a href="dashboard.html">← Dashboard</a>
+<header>
+    <h1>THANKS FOR VISIT</h1>
+    <p>"Empower Her Stay: Seamless Enrollment, Live Views, Quick Fixes."</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Hostel Overview</h2>
+        <ul>
+            <li>All activities are supervised by warden, which are selected by senior most faculty of the institute.</li>
+            <li>Girls hostel with capacity of 150.</li>
+            <li>Allocation or enrollment are given on the basis of "first come first service".</li>
+            <li>24 × 7 : WiFi facility</li>
+            <li>SINGLE, DOUBLE OR TRIPLE room-type.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Security & Safety Features</h2>
+        <ul>
+            <li>24/7 Security: CCTV surveillance, security guards, and secure boundary walls.</li>
+            <li>Female Warden/Staff: Female management for a comfortable and safe environment.</li>
+            <li>Restricted Access: Bio-metric or swipe card entry, and secure, lockable cupboards.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Accommodation & Maintenance</h2>
+        <ul>
+            <li>Fully Furnished Rooms: Bed with mattress, study table, chair, and wardrobe.</li>
+            <li>Regular Cleaning: Daily or weekly cleaning of rooms and common areas.</li>
+            <li>Utility Backups: 24/7 water supply, power backup/generator.</li>
+            <li>Washrooms: Hygienic and well-maintained bathrooms.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Dining & Nutrition</h2>
+        <ul>
+            <li>Mess Service: Nutritious, hygienic, and varied meal plans (breakfast, lunch, dinner, snacks).</li>
+            <li>Water Purifier: RO purified drinking water stations.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Lifestyle & Amenities</h2>
+        <ul>
+            <li>High-Speed Wi-Fi: Reliable internet access for studies and entertainment.</li>
+            <li>Recreation Room: TV room, indoor games</li>
+            <li>Gym/Yoga Space: Fitness facilities for resident wellness.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Support Services</h2>
+        <ul>
+            <li>First-Aid & Medical Assistance: Availability of first-aid kits and emergency contact with nearby doctors.</li>
+            <li>Visitor Management: Maintained visitor register to track anyone entering the premises.</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    <p>© GPA Hostel | Designed by KRITIKA SINGH</p>
+</footer>
+
+<script>
+// Scroll animation
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if(top < trigger){
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

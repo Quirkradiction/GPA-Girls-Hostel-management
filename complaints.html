@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hostel Complaint & Feedback</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #FBD3E9, #BB377D);
+      margin: 0;
+      padding: 0;
+      color: #333;
+      animation: fadeIn 2s ease-in;
+    }
+
+    header {
+      background: #BB377D;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 2px;
+      animation: slideDown 1.5s ease-out;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #BB377D;
+      animation: fadeInUp 1.5s ease-in;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+      animation: zoomIn 1.5s ease-in;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .btn-submit {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-resolve {
+      background: #007bff;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .complaints {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      animation: fadeInUp 2s ease-in;
+    }
+
+    .complaint-item {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    .status-pending {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    .status-resolved {
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes slideDown { from {transform: translateY(-100%);} to {transform: translateY(0);} }
+    @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(50px);} to {opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+        <a href="dashboard.html">← Dashboard</a>
+  <header>📝 Hostel Complaint & Feedback</header>
+  <div class="container">
+    <h2>Submit Complaint</h2>
+    <form id="complaintForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <select id="issueType" required>
+        <option value="">Select Complaint Type</option>
+        <option>Food quality of mess</option>
+        <option>Sitting arrangement for parents</option>
+        <option>Bulb broken</option>
+        <option>Fan speed</option>
+        <option>Water supply issue</option>
+        <option>Cleanliness of washroom</option>
+      </select>
+      <textarea id="details" placeholder="Describe your complaint..." required></textarea>
+      <button type="submit" class="btn btn-submit">Submit Complaint</button>
+    </form>
+
+    <div class="complaints">
+      <h2>All Complaints</h2>
+      <div id="complaintsList">
+        <div class="complaint-item">
+          <strong>Food quality of mess</strong> - <span class="status-pending">Pending</span>
+          <button class="btn btn-resolve" onclick="resolveComplaint(this)">Mark Resolved</button>
+        </div>
+        <div class="complaint-item">
+          <strong>Sitting arrangement for parents</strong> - <span class="status-pending">Pending</span>
+          <button class="btn btn-resolve" onclick="resolveComplaint(this)">Mark Resolved</button>
+        </div>
+        <div class="complaint-item">
+          <strong>Bulb broken</strong> - <span class="status-pending">Pending</span>
+          <button class="btn btn-resolve" onclick="resolveComplaint(this)">Mark Resolved</button>
+        </div>
+        <div class="complaint-item">
+          <strong>Fan speed</strong> - <span class="status-pending">Pending</span>
+          <button class="btn btn-resolve" onclick="resolveComplaint(this)">Mark Resolved</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("complaintForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let name = document.getElementById("name").value;
+      let issue = document.getElementById("issueType").value;
+      let details = document.getElementById("details").value;
+
+      let div = document.createElement("div");
+      div.className = "complaint-item";
+      div.innerHTML = "<strong>" + issue + "</strong> ("+ name +") - <span class='status-pending'>Pending</span> " +
+                      "<button class='btn btn-resolve' onclick='resolveComplaint(this)'>Mark Resolved</button><br>" +
+                      "<em>" + details + "</em>";
+      document.getElementById("complaintsList").appendChild(div);
+
+      document.getElementById("complaintForm").reset();
+      alert("Complaint submitted successfully!");
+    });
+
+    function resolveComplaint(button) {
+      let span = button.previousElementSibling;
+      span.className = "status-resolved";
+      span.innerText = "Resolved";
+      button.remove();
+    }
+  </script>
+</body>
+</html>

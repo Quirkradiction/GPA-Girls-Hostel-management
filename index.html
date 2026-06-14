@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Portal Login:"</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body.login-body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: white;
+    }
+
+    .login-container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .login-left {
+      flex: 1;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-card {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      backdrop-filter: blur(10px);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Modal */
+    .auth-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .auth-modal.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .auth-box {
+      background: #1e1e2f;
+      padding: 30px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      transform: scale(0.7);
+      transition: all 0.4s ease;
+    }
+
+    /* Wave animation */
+    .auth-modal.active .auth-box {
+      transform: scale(1);
+    }
+  </style>
+</head>
+
+<body class="login-body">
+
+  <div class="login-container">
+    <div class="login-left">
+      <h1>Hostel Management Portal</h1>
+      <p style="color: gold;">"Safe Stays, Smart Ways – Enroll, View, Resolve. </p><p> rooms, attendance, visitors, complaints and hostel activities in one place.</p>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to continue</p>
+
+        <input type="email" id="email" class="form-control mb-3" placeholder="Enter Email">
+        <input type="password" id="password" class="form-control mb-3" placeholder="Enter Password">
+
+        <button id="loginBtn" class="btn btn-primary w-100 mb-2">Login</button>
+        <button id="signupBtn" class="btn btn-outline-light w-100">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="authModal" class="auth-modal">
+    <div class="auth-box">
+      <h2 id="modalTitle">Login</h2>
+
+      <input type="email" id="modalEmail" class="form-control mb-3" placeholder="Enter Email">
+      <input type="password" id="modalPassword" class="form-control mb-3" placeholder="Enter Password">
+
+      <button id="submitAuth" class="btn btn-primary w-100 mb-2">Submit</button>
+      <button id="closeModal" class="btn btn-outline-light w-100">Close</button>
+    </div>
+  </div>
+
+</body>
+
+<!-- Firebase (unchanged) -->
+<script type="module">
+  // 1. ALL VERSIONS MATCH (10.8.1) AND AUTH IS IMPORTED
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+  // 2. YOUR CONFIG
+  const firebaseConfig = {
+    apiKey: "AIzaSyDXhtmdw4BQ53TDqy7Mx-cvkq9tm5PkAcA",
+    authDomain: "hostel-management-2810.firebaseapp.com",
+    projectId: "hostel-management-2810",
+    storageBucket: "hostel-management-2810.firebasestorage.app",
+    messagingSenderId: "261045782251",
+    appId: "1:261045782251:web:8adcc467582cef0b36e0ae",
+    measurementId: "G-ZLV7LPS6K3"
+  };
+
+  // 3. INITIALIZE EVERYTHING
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app); 
+
+  console.log("Firebase is connected without errors!");
+
+  // 4. UI & MODAL LOGIC
+  const loginBtn = document.getElementById("loginBtn");
+  const signupBtn = document.getElementById("signupBtn");
+  const modal = document.getElementById("authModal");
+  const closeModal = document.getElementById("closeModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const submitAuth = document.getElementById("submitAuth");
+
+  let mode = "login";
+
+  loginBtn.addEventListener("click", () => {
+    mode = "login";
+    modalTitle.innerText = "Login";
+    modal.classList.add("active");
+  });
+
+  signupBtn.addEventListener("click", () => {
+    mode = "signup";
+    modalTitle.innerText = "Create Account";
+    modal.classList.add("active");
+  });
+
+  closeModal.addEventListener("click", () => {
+    modal.classList.remove("active");
+  });
+
+  // 5. REAL FIREBASE AUTHENTICATION & FIRESTORE LOGIC
+  submitAuth.addEventListener("click", () => {
+    const email = document.getElementById("modalEmail").value;
+    const password = document.getElementById("modalPassword").value;
+
+    if (!email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+if (mode === "login") {
+      // LOGIN EXISTING USER
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          // Send them to the dashboard!
+          window.location.href = "dashboard.html"; 
+        })
+        .catch((error) => {
+          alert("Login Error: " + error.message);
+        });
+        
+    } else {
+      // CREATE NEW USER
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          // Send them to the dashboard!
+          window.location.href = "dashboard.html";
+          
+          // (Your existing test connection code can stay here too)
+          const testCollectionRef = collection(db, "test_connection");
+          addDoc(testCollectionRef, {
+              userEmail: email,
+              status: "Registered Successfully",
+              timestamp: new Date()
+          });
+        })
+        .catch((error) => {
+          alert("Signup Error: " + error.message);
+        });
+      }
+    });
+    </script>

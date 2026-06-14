@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hostel Visitor Section</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+      animation: fadeIn 2s ease-in;
+    }
+
+    header {
+      background: #0066cc;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 2px;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #0066cc;
+      animation: fadeInUp 1.5s ease-in;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+      animation: flipIn 1.5s ease-in;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .btn-submit {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.1) rotate(2deg);
+      background: #20c997;
+    }
+
+    .visitors {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      animation: slideIn 2s ease-in;
+    }
+
+    .visitor-item {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+      animation: fadeInScale 1s ease-in;
+    }
+
+    .visitor-item:last-child {
+      border-bottom: none;
+    }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(50px);} to {opacity: 1; transform: translateY(0);} }
+    @keyframes bounceIn { 0% {transform: scale(0.3); opacity: 0;} 50% {transform: scale(1.05); opacity: 1;} 70% {transform: scale(0.9);} 100% {transform: scale(1);} }
+    @keyframes flipIn { from {transform: rotateY(90deg); opacity: 0;} to {transform: rotateY(0); opacity: 1;} }
+    @keyframes slideIn { from {transform: translateX(-100%); opacity: 0;} to {transform: translateX(0); opacity: 1;} }
+    @keyframes fadeInScale { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+        <a href="dashboard.html">← Dashboard</a>
+  <header>👥 Hostel Visitor Section</header>
+  <div class="container">
+    <h2>Add Visitor Details</h2>
+    <form id="visitorForm">
+      <input type="text" id="visitorName" placeholder="Visitor Name" required>
+      <input type="time" id="visitTime" required>
+      <input type="text" id="whomToMeet" placeholder="Whom to Meet" required>
+      <button type="submit" class="btn btn-submit">Add Visitor</button>
+    </form>
+
+    <div class="visitors">
+      <h2>Visitor Log</h2>
+      <div id="visitorList">
+        <div class="visitor-item"><strong>Ramesh Kumar</strong> at 10:00 AM to meet Warden</div>
+        <div class="visitor-item"><strong>Priya Sharma</strong> at 11:30 AM to meet Kritika Singh</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("visitorForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let name = document.getElementById("visitorName").value;
+      let time = document.getElementById("visitTime").value;
+      let whom = document.getElementById("whomToMeet").value;
+
+      let div = document.createElement("div");
+      div.className = "visitor-item";
+      div.innerHTML = "<strong>" + name + "</strong> at " + time + " to meet " + whom;
+      document.getElementById("visitorList").appendChild(div);
+
+      document.getElementById("visitorForm").reset();
+      alert("Visitor added successfully!");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Portal - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>🏠 Hostel Portal</h2>
+        <a href="index.html">←logout</a>
+    </nav>
+
+    <div class="dashboard">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Beds</h3>
+                <h1 id="totalBeds">150</h1>
+            </div>
+            <div class="stat-card occupied">
+                <h3>Occupied</h3>
+                <h1 id="occupiedBeds">120</h1>
+            </div>
+            <div class="stat-card vacant">
+                <h3>Vacant</h3>
+                <h1 id="vacantBeds">30</h1>
+            </div>
+            <div class="stat-card">
+                <h3>Today's Attendance</h3>
+                <h1 id="todayAttendance">95%</h1>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            <a href="rooms.html" class="menu-card">📍 Room Allocation</a>
+            <a href="attendance.html" class="menu-card">📋 Attendance</a>
+            <a href="visitors.html" class="menu-card">👤 Visitors</a>
+            <a href="maintenance.html" class="menu-card">🧹 Maintenance</a>
+            <a href="complaints.html" class="menu-card">💬 Complaints</a>
+            <a href="Gallery.html" class="menu-card">Glimpses of hostel</a>
+            <a href="detail.html" class="menu-card">CONCLUSION</a>
+            <a href="GPA.html" class="menu-card">Glory</a>
+
+        </div>
+    </div>
+
+    <script type="module" src="firebse-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>

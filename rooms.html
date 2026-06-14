@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room Allocation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html">← Dashboard</a>
+        <h2>📍 Room Allocation</h2>
+    </nav>
+
+    <div class="container">
+        <div class="form-section">
+            <h3>Add New Student</h3>
+            <form id="addStudentForm">
+                <input type="text" id="studentName" placeholder="Student Name">
+                <input type="text" id="studentId" placeholder="Student ID">
+                <input type="number" id="roomNo" placeholder="Room No">
+                <input type="number" id="bedNo" placeholder="Bed No">
+                <button type="submit">Allocate Room</button>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <h3>Room Status</h3>
+            <table id="roomsTable">
+                <thead>
+                    <tr>
+                        <th>Room</th>
+                        <th>Bed 1</th>
+                        <th>Bed 2</th>
+                        <th>Bed 3</th>
+                        <th>Bed 4</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module" src="firebse-config.js"></script>
+    <script type="module" src="rooms.js"></script>
+</body>
+</html>

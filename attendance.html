@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hostel Attendance Management</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      color: #333;
+      animation: fadeIn 2s ease-in;
+    }
+
+    header {
+      background: #4A90E2;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 2px;
+      animation: slideDown 1.5s ease-out;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .attendance-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+      animation: zoomIn 1.5s ease-in;
+    }
+
+    .attendance-table th, .attendance-table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .attendance-table th {
+      background: #4A90E2;
+      color: white;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .btn-present {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-absent {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .stats {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: pulse 2s infinite;
+    }
+
+    .monthly-report {
+      margin-top: 40px;
+      animation: fadeInUp 2s ease-in;
+    }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes slideDown { from {transform: translateY(-100%);} to {transform: translateY(0);} }
+    @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    @keyframes pulse {
+      0% {box-shadow: 0 0 10px #4A90E2;}
+      50% {box-shadow: 0 0 20px #4A90E2;}
+      100% {box-shadow: 0 0 10px #4A90E2;}
+    }
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(50px);} to {opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+        <a href="dashboard.html">← Dashboard</a>
+  <header>🏠 Hostel Attendance Management</header>
+  <div class="container">
+    <h2>Mark Attendance</h2>
+    <table class="attendance-table" id="attendanceTable">
+      <tr>
+        <th>Name</th>
+        <th>Room No.</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>Kritika Singh</td>
+        <td>101</td>
+        <td>
+          <button class="btn btn-present" onclick="markAttendance(this, true)">Present</button>
+          <button class="btn btn-absent" onclick="markAttendance(this, false)">Absent</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Chutki Kumari</td>
+        <td>102</td>
+        <td>
+          <button class="btn btn-present" onclick="markAttendance(this, true)">Present</button>
+          <button class="btn btn-absent" onclick="markAttendance(this, false)">Absent</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Indumati Kumari</td>
+        <td>103</td>
+        <td>
+          <button class="btn btn-present" onclick="markAttendance(this, true)">Present</button>
+          <button class="btn btn-absent" onclick="markAttendance(this, false)">Absent</button>
+        </td>
+      </tr>
+    </table>
+
+    <div class="stats">
+      <h3>Today's Attendance</h3>
+      <p id="attendancePercent">✅ 0% Present</p>
+    </div>
+
+    <div class="monthly-report">
+      <h2>📊 Monthly Report</h2>
+      <table class="attendance-table" id="monthlyReport">
+        <tr>
+          <th>Name</th>
+          <th>Days Present</th>
+          <th>Days Absent</th>
+          <th>Attendance %</th>
+        </tr>
+        <tr>
+          <td>Kritika Singh</td>
+          <td id="kritikaPresent">0</td>
+          <td id="kritikaAbsent">0</td>
+          <td id="kritikaPercent">0%</td>
+        </tr>
+        <tr>
+          <td>Chutki Kumari</td>
+          <td id="chutkiPresent">0</td>
+          <td id="chutkiAbsent">0</td>
+          <td id="chutkiPercent">0%</td>
+        </tr>
+        <tr>
+          <td>Indumati Kumari</td>
+          <td id="indumatiPresent">0</td>
+          <td id="indumatiAbsent">0</td>
+          <td id="indumatiPercent">0%</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let totalStudents = 3;
+    let presentCount = 0;
+    let marked = {};
+    let monthlyData = {
+      "Kritika Singh": {present:0, absent:0},
+      "Chutki Kumari": {present:0, absent:0},
+      "Indumati Kumari": {present:0, absent:0}
+    };
+
+    function markAttendance(button, isPresent) {
+      let row = button.closest("tr");
+      let name = row.cells[0].innerText;
+
+      if (!marked[name]) {
+        if (isPresent) presentCount++;
+        marked[name] = isPresent;
+      } else {
+        if (marked[name] !== isPresent) {
+          if (isPresent) presentCount++;
+          else presentCount--;
+          marked[name] = isPresent;
+        }
+      }
+
+      row.cells[2].innerHTML = isPresent ? "✅ Present" : "❌ Absent";
+      updateAttendance();
+      updateMonthly(name, isPresent);
+    }
+
+    function updateAttendance() {
+      let percent = Math.round((presentCount / totalStudents) * 100);
+      document.getElementById("attendancePercent").innerText = "✅ " + percent + "% Present";
+    }
+
+    function updateMonthly(name, isPresent) {
+      if (isPresent) monthlyData[name].present++;
+      else monthlyData[name].absent++;
+
+      let total = monthlyData[name].present + monthlyData[name].absent;
+      let percent = total > 0 ? Math.round((monthlyData[name].present / total) * 100) : 0;
+
+      let key = name.split(" ")[0].toLowerCase();
+      document.getElementById(key+"Present").innerText = monthlyData[name].present;
+      document.getElementById(key+"Absent").innerText = monthlyData[name].absent;
+      document.getElementById(key+"Percent").innerText = percent + "%";
+    }
+  </script>
+</body>
+</html>

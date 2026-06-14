@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hostel Cleaning & Maintenance</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #FFDEE9, #B5FFFC);
+      margin: 0;
+      padding: 0;
+      color: #333;
+      animation: fadeIn 2s ease-in;
+    }
+
+    header {
+      background: #FF6F61;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 2px;
+      animation: slideDown 1.5s ease-out;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #FF6F61;
+      animation: fadeInUp 1.5s ease-in;
+    }
+
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+      animation: zoomIn 1.5s ease-in;
+    }
+
+    .log-table th, .log-table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .log-table th {
+      background: #FF6F61;
+      color: white;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .btn-log {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-request {
+      background: #007bff;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .stats {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: pulse 2s infinite;
+      margin-bottom: 40px;
+    }
+
+    .progress-container {
+      background: #eee;
+      border-radius: 10px;
+      margin: 10px 0;
+      height: 25px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #28a745, #85e085);
+      text-align: center;
+      color: white;
+      line-height: 25px;
+      transition: width 1s ease-in-out;
+    }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes slideDown { from {transform: translateY(-100%);} to {transform: translateY(0);} }
+    @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    @keyframes pulse {
+      0% {box-shadow: 0 0 10px #FF6F61;}
+      50% {box-shadow: 0 0 20px #FF6F61;}
+      100% {box-shadow: 0 0 10px #FF6F61;}
+    }
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(50px);} to {opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+        <a href="dashboard.html">← Dashboard</a>
+  <header>🧹 Hostel Cleaning & Maintenance</header>
+  <div class="container">
+    <h2>Cleaning Log</h2>
+    <table class="log-table" id="cleaningTable">
+      <tr>
+        <th>Room No.</th>
+        <th>Last Clean Date</th>
+        <th>Days Since Last Clean</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>101</td>
+        <td id="room101Date">2026-04-01</td>
+        <td id="room101Days">4</td>
+        <td><button class="btn btn-log" onclick="logClean('101')">Log Clean</button></td>
+      </tr>
+      <tr>
+        <td>102</td>
+        <td id="room102Date">2026-03-30</td>
+        <td id="room102Days">6</td>
+        <td><button class="btn btn-log" onclick="logClean('102')">Log Clean</button></td>
+      </tr>
+      <tr>
+        <td>103</td>
+        <td id="room103Date">2026-03-28</td>
+        <td id="room103Days">8</td>
+        <td><button class="btn btn-log" onclick="logClean('103')">Log Clean</button></td>
+      </tr>
+    </table>
+
+    <div class="stats">
+      <h3>Maintenance Requests</h3>
+      <ul id="requestsList">
+        <li>Room 101: Broken light</li>
+        <li>Room 102: Leaking tap</li>
+      </ul>
+      <button class="btn btn-request" onclick="addRequest()">➕ Add Request</button>
+    </div>
+
+    <h2>Cleanliness Status</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="room101Bar">Room 101</div>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar" id="room102Bar">Room 102</div>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar" id="room103Bar">Room 103</div>
+    </div>
+  </div>
+
+  <script>
+    function logClean(roomNo) {
+      let today = new Date();
+      let dateStr = today.toISOString().split('T')[0];
+      document.getElementById("room"+roomNo+"Date").innerText = dateStr;
+      document.getElementById("room"+roomNo+"Days").innerText = 0;
+      alert("Cleaning logged for Room " + roomNo);
+      updateBars();
+    }
+
+    function addRequest() {
+      let room = prompt("Enter Room No:");
+      let issue = prompt("Enter Maintenance Issue:");
+      if(room && issue) {
+        let li = document.createElement("li");
+        li.innerText = "Room " + room + ": " + issue;
+        document.getElementById("requestsList").appendChild(li);
+      }
+    }
+
+    function updateDays() {
+      ["101","102","103"].forEach(roomNo => {
+        let dateStr = document.getElementById("room"+roomNo+"Date").innerText;
+        let lastDate = new Date(dateStr);
+        let today = new Date();
+        let diff = Math.floor((today - lastDate)/(1000*60*60*24));
+        document.getElementById("room"+roomNo+"Days").innerText = diff;
+      });
+      updateBars();
+    }
+
+    function updateBars() {
+      ["101","102","103"].forEach(roomNo => {
+        let days = parseInt(document.getElementById("room"+roomNo+"Days").innerText);
+        let percent = Math.max(0, 100 - days*10); // cleanliness decreases 10% per day
+        let bar = document.getElementById("room"+roomNo+"Bar");
+        bar.style.width = percent + "%";
+        bar.innerText = "Room " + roomNo + " - " + percent + "% Clean";
+      });
+    }
+
+    setInterval(updateDays, 60000); // update every minute
+    updateDays();
+  </script>
+</body>
+</html>
